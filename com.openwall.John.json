@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/flatpak/flatpak-builder/main/data/flatpak-manifest.schema.json",
     "id": "com.openwall.John",
     "runtime": "org.freedesktop.Platform",
-    "runtime-version": "24.08",
+    "runtime-version": "26.08",
     "sdk": "org.freedesktop.Sdk",
     "command": "john",
     "tags": [ "1.9.1-ce" ],
@@ -11,21 +11,6 @@
         "--share=ipc",
         "--device=dri"
     ],
-    "add-extensions": {
-        "org.freedesktop.Platform.GL": {
-            "version": "1.4",
-            "versions": "%{branch};%{branch-extra};1.4",
-            "directory": "%{lib}/GL",
-            "add-ld-path": "lib",
-            "merge-dirs": "%{gl_merge_dirs}",
-            "subdirectories": true,
-            "no-autodownload": true,
-            "autodelete": true,
-            "download-if": "active-gl-driver",
-            "enable-if": "active-gl-driver",
-            "autoprune-unless": "active-gl-driver"
-        }
-    },
     "cleanup" : [
         "/include",
         "*.la",
@@ -45,6 +30,49 @@
                 }
             ],
             "modules": [
+                {
+                    "name": "libyaml",
+		    "buildsystem": "autotools",
+		    "config-opts": [
+			    "--prefix=/app",
+			    "--disable-install-doc"
+		    ],
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz",
+                            "sha256": "0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13"
+                        }
+                    ]
+                },
+                {
+                    "name": "ruby",
+		    "buildsystem": "autotools",
+		    "config-opts": [
+			    "--prefix=/app",
+			    "--disable-install-doc"
+		    ],
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz",
+                            "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
+                        }
+                    ]
+                },
+                {
+                    "name": "psych",
+		    "buildsystem": "simple",
+		    "build-commands": [
+		    ],
+                    "sources": [
+                        {
+                            "type": "file",
+                            "url": "https://rubygems.org/downloads/psych-5.5.0.gem",
+                            "sha256": "4b245bbbd0f3238df8ccee766ebc1a6b062b10e4ee1d3284eb588739ba156a0a"
+                        }
+                    ]
+                },
                 {
                     "name": "ocl-icd",
                     "sources": [
@@ -91,6 +119,9 @@
         {
             "name": "librexgen",
             "buildsystem": "cmake",
+	    "config-opts": [
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+	    ],
             "subdir": "./src",
             "sources": [
                 {
