@@ -1,0 +1,27 @@
+### Enable OpenCL GPU support
+
+1. Find the OpenCL ICD descriptor files visible inside the John Flatpak:
+
+   ```bash
+   flatpak run --command=sh com.openwall.John -c '
+   find /usr -type f -name "*.icd" -print 2>/dev/null
+   '
+   ```
+
+2. Identify the ICD corresponding to your GPU vendor.
+
+3. Take the directory containing that `.icd` file.
+
+4. Open Flatseal → John the Ripper → Environment.
+
+5. Add the variable:
+
+   ```text
+   OCL_ICD_VENDORS=/path/to/OpenCL/vendors
+   ```
+
+6. Restart John and verify GPU detection:
+
+   ```bash
+   flatpak run com.openwall.John --list=opencl-devices
+   ```
